@@ -34,6 +34,7 @@ if buildDynamicLibrary {
     .library(name: "SwiftOperators", targets: ["SwiftOperators"]),
     .library(name: "SwiftParser", targets: ["SwiftParser"]),
     .library(name: "SwiftParserDiagnostics", targets: ["SwiftParserDiagnostics"]),
+    .library(name: "SwiftQualifiedLookup", targets: ["SwiftQualifiedLookup"]),
     .library(name: "SwiftRefactor", targets: ["SwiftRefactor"]),
     .library(name: "SwiftSyntax", targets: ["SwiftSyntax"]),
     .library(name: "SwiftSyntaxBuilder", targets: ["SwiftSyntaxBuilder"]),
@@ -397,6 +398,19 @@ let package = Package(
     .testTarget(
       name: "SwiftParserDiagnosticsTest",
       dependencies: ["SwiftDiagnostics", "SwiftParserDiagnostics"]
+    ),
+
+    // MARK: SwiftQualifiedLookup
+
+    .target(
+      name: "SwiftQualifiedLookup",
+      dependencies: ["SwiftLexicalLookup", "SwiftSyntax"],
+      exclude: ["CMakeLists.txt"]
+    ),
+
+    .testTarget(
+      name: "SwiftQualifiedLookupTest",
+      dependencies: ["_SwiftSyntaxTestSupport", "SwiftParser", "SwiftQualifiedLookup"]
     ),
 
     // MARK: SwiftOperators

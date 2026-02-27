@@ -183,6 +183,23 @@ swift_syntax_test(
     ],
 )
 
+swift_syntax_library(
+    name = "SwiftQualifiedLookup",
+    deps = [
+        ":SwiftLexicalLookup",
+        ":SwiftSyntax",
+    ],
+)
+
+swift_syntax_test(
+    name = "SwiftQualifiedLookupTest",
+    deps = [
+        ":SwiftParser",
+        ":SwiftQualifiedLookup",
+        ":_SwiftSyntaxTestSupport",
+    ],
+)
+
 swift_syntax_test(
     name = "SwiftParserTest",
     deps = [
